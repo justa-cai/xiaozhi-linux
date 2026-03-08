@@ -28,7 +28,9 @@ cmake-build-*/
 *.out
 *.app
 xiaozhi-simple
-*test
+audio-test
+opus-test
+webrtc-test
 
 # CMake
 CMakeCache.txt
@@ -56,3 +58,8 @@ Makefile
 
 # Logs
 *.log
+
+# Third-party build artifacts
+third_party/*/build/
+third_party/*/tests/
+third_party/*/fuzzing/

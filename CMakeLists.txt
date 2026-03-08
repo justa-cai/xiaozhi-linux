@@ -60,16 +60,16 @@ target_include_directories(xiaozhi-simple PRIVATE
 target_include_directories(xiaozhi-simple PRIVATE ${OPUS_INCLUDE_DIRS})
 
 # 音频测试程序
-add_executable(audio-test src/audio_test.c src/audio_record.c src/audio_play.c src/audio_util.c ${CJSON_DIR}/cJSON.c)
+add_executable(audio-test test/audio_test.c src/audio_record.c src/audio_play.c src/audio_util.c ${CJSON_DIR}/cJSON.c)
 target_link_libraries(audio-test ALSA::ALSA m)
 
 # Opus 测试程序
-add_executable(opus-test src/opus_test.c src/opus.c ${CJSON_DIR}/cJSON.c)
+add_executable(opus-test test/opus_test.c src/opus.c ${CJSON_DIR}/cJSON.c)
 target_include_directories(opus-test PRIVATE ${CMAKE_SOURCE_DIR}/include ${OPUS_INCLUDE_DIRS})
 target_link_libraries(opus-test ${OPUS_LIBRARIES} m)
 
 # WebRTC 音频处理测试程序
-add_executable(webrtc-test src/webrtc_test.c src/webrtc_audio.cpp src/audio_record.c src/audio_play.c src/audio_util.c ${CJSON_DIR}/cJSON.c)
+add_executable(webrtc-test test/webrtc_test.c src/webrtc_audio.cpp src/audio_record.c src/audio_play.c src/audio_util.c ${CJSON_DIR}/cJSON.c)
 target_link_libraries(webrtc-test ALSA::ALSA ${WEBRTC_LIBRARIES} m)
 target_include_directories(webrtc-test PRIVATE ${WEBRTC_INCLUDE_DIRS})
 
